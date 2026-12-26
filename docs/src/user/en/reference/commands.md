@@ -25,6 +25,7 @@ Unless a command says otherwise, it exists on all game versions: Classic Era, Th
 | /wv speech | Sets or lists speech voice, rate and volume | all |
 | /wv bind | Open the keybinding window | all |
 | /wv close | Closes every WowVision window | all |
+| /wv generic | Read-only frame diagnostics: inspect [spellbook], status, export, clear | Retail |
 | /wv version | Prints the WowVision version | all |
 | /wv accept | Accepts a group invitation, also in combat | all |
 | /wv atlasloot | Opens or closes AtlasLoot's window, and with it the loot browser (the same as /al) | WoW: Forever, with AtlasLoot |
@@ -293,3 +294,14 @@ These commands are for the people who work on WowVision. You will normally never
 | /uiinsp | Opens a small key inspector that prints the name of every key you press; Escape closes it |
 
 Everything in this table may change or disappear without notice.
+
+### /wv generic
+
+Retail only. Read-only diagnostics for the open spellbook; this does not add navigation or change your keys. Live spellbook discovery still needs confirmation on the current client.
+
+- `/wv generic inspect` or `/wv generic inspect spellbook` captures the visible spellbook structure in memory and speaks its generation, node count and omissions. With the spellbook closed, it says "Generic inspection: no visible candidate."
+- `/wv generic status` speaks the selected capture's counts and whether it was exported. Closing or replacing the selected window invalidates it.
+- `/wv generic export` explicitly stores the sanitized capture in WowVisionDump.genericWindow. Reload or normal logout saves it to disk. Other saved diagnostics are preserved.
+- `/wv generic clear` removes this feature's capture from memory. The next normal save updates disk.
+
+Export is off until requested. Arbitrary labels, frame names, typed text, tooltips and personal data are never read. Unreviewed labels become tokens such as label-2; missing geometry and restricted or hidden subtrees are reported as omissions. No browse or activation command exists yet.

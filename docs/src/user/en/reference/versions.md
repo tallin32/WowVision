@@ -144,3 +144,9 @@ If a game window from the table is not read on your version although it should b
 - Is the window module enabled? Every window has an Enabled setting under Windows in the WowVision menu. See [The WowVision Menu and Settings](../basics/menu-and-settings.md).
 
 More help is in [Troubleshooting](../getting-started/troubleshooting.md).
+
+## Diagnostics
+
+| Feature | Classic Era | TBC | Mists | Retail | WoW: Forever |
+|---|---|---|---|---|---|
+| Read-only generic frame inspection (/wv generic) | No | No | No | Yes, live discovery pending | No |

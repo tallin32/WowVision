@@ -143,3 +143,9 @@ Wird ein Spielfenster aus der Tabelle in deiner Version nicht vorgelesen, obwohl
 - Ist das Fenstermodul aktiviert? Jedes Fenster hat unter Fenster (Windows) im WowVision-Menü eine Einstellung Aktiviert (Enabled). Siehe [Das WowVision-Menü und die Einstellungen](../basics/menu-and-settings.md).
 
 Weitere Hilfe steht unter [Fehlerbehebung](../getting-started/troubleshooting.md).
+
+## Diagnose
+
+| Funktion | Classic Era | TBC | Mists | Retail | WoW: Forever |
+|---|---|---|---|---|---|
+| Schreibgeschützte Frame-Diagnose (/wv generic) | Nein | Nein | Nein | Ja, Erkennung im Spiel noch zu prüfen | Nein |
