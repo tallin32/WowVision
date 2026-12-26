@@ -3507,6 +3507,22 @@ do
     WowVision.base = savedBase
 end
 
+-- Read-only generic inspection and the real Retail diagnostic command, with no
+-- window/input APIs in the stand-in module.
+loadAddonFile("core/genericWindow/snapshot.lua")
+loadAddonFile("core/genericWindow/inspector.lua")
+do
+    local savedBase = WowVision.base
+    local stub = { L = WowVision:getLocale(), commands = {} }
+    function stub:setLabel() end
+    function stub:registerCommand(def) self.commands[def.name] = def end
+    WowVision.base = { createModule = function() return stub end }
+    loadAddonFile("retail/genericWindow.lua")
+    WowVision.base = savedBase
+    WowVision.genericWindow.testCommand = stub.commands.generic
+end
+loadAddonFile("core/genericWindow/tests.lua")
+
 -- Files that need the game client to run but should at least parse cleanly.
 local parseOnly = {
     "vanilla/speech.lua",

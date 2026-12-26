@@ -27,6 +27,7 @@ Sofern ein Befehl nichts anderes sagt, gibt es ihn in allen Spielversionen: Clas
 | /wv speech | Setzt oder listet Sprachstimme, Geschwindigkeit und Lautstärke | alle |
 | /wv bind | Öffnet das Fenster für die Tastenbelegung | alle |
 | /wv close | Schließt jedes WowVision-Fenster | alle |
+| /wv generic | Schreibgeschützte Diagnose: inspect [spellbook], status, export, clear | Retail |
 | /wv version | Gibt die WowVision-Version aus | alle |
 | /wv accept | Nimmt eine Gruppeneinladung an, auch im Kampf | alle |
 | /wv atlasloot | Öffnet oder schließt das Fenster von AtlasLoot und damit den Beutebrowser (wie /al) | WoW: Forever, mit AtlasLoot |
@@ -290,3 +291,14 @@ Diese Befehle sind für die Leute gedacht, die an WowVision arbeiten. Du brauchs
 | /uiinsp | Öffnet einen kleinen Tasteninspektor, der den Namen jeder gedrückten Taste ausgibt; Esc schließt ihn |
 
 Alles in dieser Tabelle kann sich ohne Vorankündigung ändern oder verschwinden.
+
+### /wv generic
+
+Nur Retail. Schreibgeschützte Diagnose des geöffneten Zauberbuchs; keine neue Navigation oder Tastenbelegung. Die Erkennung im aktuellen Spielclient muss noch bestätigt werden.
+
+- `/wv generic inspect` oder `/wv generic inspect spellbook` erfasst die sichtbare Struktur im Arbeitsspeicher und sagt Generation, Anzahl der Elemente und Auslassungen an. Bei geschlossenem Zauberbuch: "Generic inspection: no visible candidate."
+- `/wv generic status` sagt den Stand der Aufnahme und des Exports an. Schließen oder Ersetzen des Fensters macht die Auswahl ungültig.
+- `/wv generic export` speichert die bereinigte Aufnahme unter WowVisionDump.genericWindow. Erst Neuladen oder normales Ausloggen schreibt sie auf die Festplatte. Andere Diagnosedaten bleiben erhalten.
+- `/wv generic clear` entfernt diese Aufnahme aus dem Speicher. Der nächste normale Speichervorgang aktualisiert die Datei.
+
+Ohne ausdrücklichen Export wird nichts gespeichert. Freie Beschriftungen, Frame-Namen, eingegebener Text, Tooltips und persönliche Daten werden nicht gelesen. Nicht freigegebene Beschriftungen werden durch Platzhalter wie label-2 ersetzt. Ausgelassene oder nicht verfügbare Daten werden gekennzeichnet. Navigation und Aktivierung sind noch nicht enthalten.
